@@ -45,7 +45,7 @@ class ScreenPictureTest {
             listOf(InputMethodInfo(activity.packageName, BilingualIme::class.java.name, "Bilingual", null)))
         android.provider.Settings.Secure.putString(activity.contentResolver,
             android.provider.Settings.Secure.DEFAULT_INPUT_METHOD, "${activity.packageName}/.ime.BilingualIme")
-        val pages = Page.entries - Page.Welcome - Page.Replay - Page.Settings
+        val pages = Page.entries - Page.Welcome - Page.Replay
         for (page in pages) {
             activity.setContent { Pages(activity, page, {}, {}, {}) }
             shadowOf(Looper.getMainLooper()).idle()
