@@ -1,0 +1,196 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSMicrophoneUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يسجّل Bilingual صوتك أثناء الإملاء فقط ويحوله إلى نص على هذا الجهاز."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual nimmt nur beim Diktieren auf und transkribiert auf diesem Gerät."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Bilingual ηχογραφεί μόνο κατά την υπαγόρευση και μεταγράφει στη συσκευή."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual records your voice only while you dictate and transcribes it on this device."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual solo graba mientras dictas y transcribe en este dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual enregistre uniquement pendant la dictée et transcrit sur cet appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual registra solo mentre detti e trascrive sul dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual は音声入力中のみ録音し、この端末で文字に変換します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual은 받아쓰는 동안에만 음성을 녹음하고 이 기기에서 텍스트로 변환합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual neemt alleen op tijdens het dicteren en zet spraak op dit apparaat om in tekst."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual nagrywa tylko podczas dyktowania i zamienia mowę na tekst na tym urządzeniu."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Bilingual grava apenas durante o ditado e transcreve neste dispositivo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual chỉ ghi âm khi bạn đọc chính tả và chuyển thành văn bản trên thiết bị này."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual 仅在听写时录音，并在此设备上转写。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual 僅在聽寫時錄音，並在此裝置上轉寫。"
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكن لـ Bilingual استخدام ميزة التعرف على الكلام من Apple على الجهاز."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual kann Apples lokale Spracherkennung nutzen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Bilingual μπορεί να χρησιμοποιεί την αναγνώριση ομιλίας της Apple στη συσκευή."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual can use Apple's on-device speech recognition as one of its engines."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual puede usar el reconocimiento de voz de Apple en el dispositivo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual peut utiliser la reconnaissance vocale d’Apple sur l’appareil."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual può usare il riconoscimento vocale di Apple sul dispositivo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual は Apple のオンデバイス音声認識を利用できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual은 Apple의 온디바이스 음성 인식을 사용할 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual kan Apples spraakherkenning op het apparaat gebruiken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual może używać funkcji rozpoznawania mowy Apple na urządzeniu."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Bilingual pode usar o reconhecimento de fala da Apple no dispositivo."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual có thể dùng tính năng nhận dạng giọng nói của Apple trên thiết bị."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual 可使用 Apple 的设备端语音识别功能。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilingual 可使用 Apple 的裝置端語音識別功能。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

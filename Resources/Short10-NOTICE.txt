@@ -1,0 +1,7 @@
+# Attribution and modifications
+
+Original model and weights © Cohere / Cohere Labs, [Cohere Transcribe 2.0 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano), Apache License 2.0.
+
+Core ML conversion by the [FluidInference community](https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml), with conversion tooling in [Alex-Wengg/model-lab](https://github.com/Alex-Wengg/model-lab/tree/main/models/cohere-transcribe-2.0-coreml). Source files came from [douinc's pinned Core ML mirror](https://huggingface.co/douinc/cohere-transcribe-2.0-nano-coreml/tree/11a509d9deaab3369c8fbb9cbb77b9ae5f4420c8/q8).
+
+Douinc modified the q8 encoder graph and six position-table length headers to specialize inference for short speech. The graph slices mel input, processes 125 encoder positions and pads the result for the original decoder interface. Learned weight values are unchanged. The q8 directory contains the upstream v3 decoder and vocabulary without modification.

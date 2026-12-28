@@ -1,0 +1,44 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="360" height="118" viewBox="0 0 360 118">
+  <defs>
+    <g id="fern">
+      <path fill="none" stroke="#45705a" stroke-width="1.4" d="M0 0 Q-3 -39 11 -82"/>
+      <path d="M10 -78 Q5 -94 20 -104 Q21 -91 10 -78 M7 -68 Q-6 -73 -5 -93 Q8 -85 7 -68 M5 -59 Q12 -78 29 -77 Q24 -63 5 -59 M3 -49 Q-15 -58 -16 -77 Q3 -70 3 -49 M1 -39 Q11 -60 31 -55 Q22 -41 1 -39 M0 -27 Q-19 -35 -24 -56 Q-3 -52 0 -27 M0 -16 Q4 -36 28 -35 Q22 -22 0 -16"/>
+    </g>
+    <g id="poppy">
+      <path fill="none" stroke="#385842" stroke-width="1.6" d="M0 90 Q-13 57 -1 28 Q4 16 0 0"/>
+      <path fill="#b94729" d="M0 6 Q-15 5 -12 -10 Q-7 -14 -1 -10 Q7 -17 13 -10 Q13 4 0 6"/>
+      <path fill="#ff9060" d="M0 6 Q-16 5 -19 -6 Q-11 -13 -3 -6 L2 0Z"/>
+      <path fill="#ed643e" d="M-9 -4 Q-3 -8 2 -5 Q8 -11 18 -8 Q14 7 0 7 Q-8 5 -9 -4"/>
+      <path fill="#913c28" d="M-4 4 Q2 6 8 3 Q1 11 -4 4"/>
+    </g>
+    <g id="bloom">
+      <path fill="none" stroke="#62805b" stroke-width="1.5" d="M0 0 Q-10 17 3 70"/>
+      <path fill="#fff9df" d="M0 0 C-20 -4 -10 -16 -2 -4 C-8 -20 6 -17 2 -4 C12 -17 17 -4 4 -1 C20 1 12 13 3 3 C10 16 -6 16 -2 3 C-12 17 -17 2 0 0"/>
+      <circle r="3.6" fill="#f3ae38"/>
+    </g>
+  </defs>
+  <use xlink:href="#poppy" transform="translate(56 38) rotate(10) scale(1.04)"/>
+  <use xlink:href="#poppy" transform="translate(291 48) rotate(-18) scale(.94)"/>
+  <use xlink:href="#poppy" transform="translate(105 80) rotate(19) scale(.65)"/>
+  <use xlink:href="#bloom" transform="translate(74 66) scale(.75)"/>
+  <use xlink:href="#bloom" transform="translate(270 75) scale(.85)"/>
+  <use xlink:href="#bloom" transform="translate(252 89) scale(.56)"/>
+  <path fill="#1f4a3d" d="M0 83 Q55 89 105 118H0Z M240 118 Q318 84 360 93 V118Z"/>
+  <g fill="#94b478">
+    <use xlink:href="#fern" transform="translate(29 138) rotate(36) scale(.65)"/>
+    <use xlink:href="#fern" transform="translate(342 132) rotate(-53) scale(.65)"/>
+  </g>
+  <g fill="#214e3e">
+    <use xlink:href="#fern" transform="translate(96 135) rotate(47) scale(.58)"/>
+    <use xlink:href="#fern" transform="translate(295 139) rotate(28) scale(.8)"/>
+  </g>
+  <use xlink:href="#poppy" transform="translate(332 83) rotate(12) scale(.86)"/>
+  <use xlink:href="#bloom" transform="translate(20 88) scale(.9)"/>
+  <use xlink:href="#bloom" transform="translate(43 100) scale(.65)"/>
+  <g fill="#ffd678">
+    <circle cx="89" cy="94" r="3"/><circle cx="95" cy="103" r="2"/>
+    <circle cx="166" cy="108" r="2"/><circle cx="173" cy="104" r="1.5"/>
+    <circle cx="221" cy="96" r="2"/><circle cx="228" cy="99" r="2.5"/>
+    <circle cx="285" cy="91" r="3"/><circle cx="279" cy="98" r="2"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="64dp" android:height="64dp" android:viewportWidth="1024" android:viewportHeight="1024">
+  <path android:pathData="M765 63 C602 209 300 237 265 465 C505 517 600 608 547 862 C753 827 925 684 914 481 C907 339 804 188 765 63Z" android:fillColor="#518532" />
+  <path android:pathData="M72 433 C233 534 590 471 494 857 C475 923 380 949 289 924 C83 866 159 609 72 433Z" android:fillColor="#186047" />
+  <group android:translateX="638" android:translateY="445">
+    <group android:rotation="-9.473684">
+      <group android:translateX="-310" android:translateY="-453">
+        <path android:pathData="M232 304H282 M180 364H334 M395 304V500 M395 394H441 M240 556V598H366" android:strokeColor="#fffced" android:strokeWidth="36" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        <path android:pathData="M202 461a55 46 0 1 0 110 0a55 46 0 1 0 -110 0Z" android:strokeColor="#fffced" android:strokeWidth="34" android:strokeLineCap="round" android:strokeLineJoin="round" />
+      </group>
+    </group>
+  </group>
+  <group android:translateX="333" android:translateY="726">
+    <group android:rotation="-7.2">
+      <group android:scaleX=".83" android:scaleY=".83">
+        <group android:translateX="-720" android:translateY="-548">
+          <path android:pathData="M677 453H592V642H677 M592 547H664 M740 642V453L848 642V453" android:strokeColor="#fffced" android:strokeWidth="36" android:strokeLineCap="round" android:strokeLineJoin="round" />
+        </group>
+      </group>
+    </group>
+  </group>
+</vector>

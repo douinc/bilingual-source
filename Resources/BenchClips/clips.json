@@ -1,0 +1,37 @@
+[
+  {
+    "name": "mix1",
+    "kind": "mixed",
+    "reference": "오늘 미팅에서 deployment pipeline 얘기했는데 latency가 너무 높아서 caching layer를 추가하기로 했어요."
+  },
+  {
+    "name": "mix2",
+    "kind": "mixed",
+    "reference": "이번 sprint에는 pull request 리뷰를 먼저 끝내고 staging 서버에 deploy 할게요."
+  },
+  {
+    "name": "mix3",
+    "kind": "mixed",
+    "reference": "그 feature는 아직 beta라서 feedback 받고 다음 주에 release 하려고요."
+  },
+  {
+    "name": "mix4",
+    "kind": "mixed",
+    "reference": "Can you send me the 회의록 after the meeting? 내일까지 필요해요."
+  },
+  {
+    "name": "mixshort",
+    "kind": "mixed",
+    "reference": "그거 완전 nice 하네요."
+  },
+  {
+    "name": "ko1",
+    "kind": "korean",
+    "reference": "내일 오후 세 시에 강남역에서 만나서 같이 저녁 먹을까요?"
+  },
+  {
+    "name": "en1",
+    "kind": "english",
+    "reference": "Let's schedule the design review for Thursday afternoon and share the notes with the team."
+  }
+]

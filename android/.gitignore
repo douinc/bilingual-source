@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+app/libs/*.aar
+
+# Play upload signing
+*.jks
+*.keystore
+*.p12
+keystore.properties
