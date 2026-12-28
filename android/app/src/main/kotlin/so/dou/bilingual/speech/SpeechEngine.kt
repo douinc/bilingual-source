@@ -13,6 +13,12 @@ import so.dou.bilingual.core.compactHint
 import so.dou.bilingual.core.LanguageMode
 import so.dou.bilingual.core.Scripts
 
+/** The speech models the app can run. The stored names are the ones the iOS app uses. */
+enum class SpeechModel(val rawValue: String, val title: String) {
+    NANO("cohereNano", "Cohere Transcribe 2 Nano"),
+    TINY("tinyASR", "TinyASR"),
+}
+
 /** Turns recorded speech into text, on the phone. */
 interface SpeechEngine {
     val isLoaded: Boolean

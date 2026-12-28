@@ -34,7 +34,7 @@ struct CompactDownload {
         return (attrs?[.size] as? NSNumber)?.int64Value
     }
 
-    private static func hash(_ url: URL) throws -> String {
+    static func hash(_ url: URL) throws -> String {
         let file = try FileHandle(forReadingFrom: url)
         defer { try? file.close() }
         var hash = SHA256()
@@ -43,6 +43,15 @@ struct CompactDownload {
             hash.update(data: chunk)
         }
         return hash.finalize().map { String(format: "%02x", $0) }.joined()
+    }
+
+    static func fetch(_ url: URL, progress: @escaping @Sendable (Int64) -> Void) async throws -> (URL, URLResponse) {
+        #if canImport(FoundationNetworking)
+        // Corelibs Foundation duplicates downloaded bytes with a per-task delegate.
+        return try await URLSession.shared.download(from: url)
+        #else
+        return try await URLSession.shared.download(from: url, delegate: FileProgress(progress))
+        #endif
     }
 
     func download(progress: @escaping @Sendable (Double) -> Void) async throws {
@@ -57,15 +66,9 @@ struct CompactDownload {
             // Keep completed files when retrying an interrupted download.
             if try Self.size(dest) != part.bytes || Self.hash(dest) != part.hash {
                 let url = URL(string: "https://huggingface.co/\(Self.repo)/resolve/\(Self.revision)/\(part.name)")!
-                #if canImport(FoundationNetworking)
-                // Corelibs Foundation duplicates downloaded bytes with a per-task delegate.
-                let (temp, response) = try await URLSession.shared.download(from: url)
-                #else
-                let delegate = FileProgress { [done] bytes in
+                let (temp, response) = try await Self.fetch(url) { [done] bytes in
                     progress(Double(done + min(bytes, part.bytes)) / Double(total))
                 }
-                let (temp, response) = try await URLSession.shared.download(from: url, delegate: delegate)
-                #endif
                 defer { try? files.removeItem(at: temp) }
                 guard (response as? HTTPURLResponse)?.statusCode == 200,
                     Self.size(temp) == part.bytes, try Self.hash(temp) == part.hash

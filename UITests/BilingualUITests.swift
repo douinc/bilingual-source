@@ -130,6 +130,19 @@ final class BilingualUITests: XCTestCase {
         XCTAssertTrue(result.label.lowercased().contains("pipeline"), result.label)
     }
 
+    /// Install TinyASR first. It drops English words from this spliced clip, so only the Korean is certain.
+    func testTinyDictation() throws {
+        app.launchArguments += ["-selectedEngine", "tinyASR"]
+        app.launch()
+        if !app.buttons["startSession"].waitForExistence(timeout: 8) {
+            try XCTSkipIf(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Download TinyASR'")).count > 0, "Download TinyASR first")
+        }
+        dictateInApp(timeout: 60)
+        let result = app.staticTexts["lastResult"]
+        XCTAssertTrue(result.waitForExistence(timeout: 10))
+        XCTAssertTrue(result.label.contains("오늘"), result.label)
+    }
+
     func testDictionarySections() {
         app.launch()
         app.buttons["dictionary"].tap()

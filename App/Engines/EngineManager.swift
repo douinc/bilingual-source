@@ -44,6 +44,7 @@ final class EngineManager: ObservableObject {
         engines = [
             .cohereNano: CohereEngine(id: .cohereNano),
             .cohereCompact: CompactEngine(),
+            .tinyASR: TinyEngine(),
             .cohere2B: CohereEngine(id: .cohere2B),
             .apple: AppleSpeechEngine(),
         ]

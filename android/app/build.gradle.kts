@@ -1,5 +1,6 @@
 import java.net.URI
 import java.util.Properties
+import javax.inject.Inject
 
 plugins {
     id("com.android.application")
@@ -10,6 +11,7 @@ plugins {
 android {
     namespace = "so.dou.bilingual"
     compileSdk = 36
+    ndkVersion = "29.0.14206865"
 
     defaultConfig {
         applicationId = "so.dou.bilingual"
@@ -96,6 +98,26 @@ val fetchSherpa by tasks.registering {
 }
 tasks.named("preBuild") { dependsOn(fetchSherpa) }
 
+// TinyASR, compiled from Vendor/tinyasr with Rust and joined to Kotlin by src/main/cpp.
+abstract class BuildTinyasr @Inject constructor(private val exec: ExecOperations) : DefaultTask() {
+    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) abstract val sources: ConfigurableFileCollection
+    @get:InputFile @get:PathSensitive(PathSensitivity.NONE) abstract val script: RegularFileProperty
+    @get:Input abstract val ndk: Property<String>
+    @get:OutputDirectory abstract val output: DirectoryProperty
+
+    @TaskAction
+    fun build() {
+        exec.exec { commandLine(script.get().asFile.path, "android", ndk.get(), output.get().asFile.path) }
+    }
+}
+val buildTinyasr by tasks.registering(BuildTinyasr::class) {
+    sources.from("src/main/cpp", "../../Vendor/tinyasr")
+    script = file("../../scripts/build-tinyasr.sh")
+    ndk = android.sdkDirectory.resolve("ndk/${android.ndkVersion}").path
+    output = layout.buildDirectory.dir("tinyasr/jniLibs")
+}
+androidComponents.onVariants { it.sources.jniLibs?.addGeneratedSourceDirectory(buildTinyasr, BuildTinyasr::output) }
+
 dependencies {
     implementation(project(":core"))
     implementation(files(sherpaAar))
@@ -115,5 +137,10 @@ dependencies {
 // Robolectric downloads the Android it runs the tests on from Maven Central; where that is
 // slow or refuses, `-ProbolectricRepo=<url>` points it at a mirror.
 tasks.withType<Test>().configureEach {
+    // TinyAsrTest needs the library for this computer and the models: scripts/test-tinyasr.sh android.
+    (findProperty("tinyasrModels") as String?)?.let {
+        systemProperty("tinyasr.models", it)
+        systemProperty("java.library.path", findProperty("tinyasrLib") as String)
+    }
     (findProperty("robolectricRepo") as String?)?.let { systemProperty("robolectric.dependency.repo.url", it) }
 }

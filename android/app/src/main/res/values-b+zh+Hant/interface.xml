@@ -23,7 +23,6 @@
     <string name="ui_choose_your_languages">選擇語言</string>
     <string name="ui_clear_draft">清空草稿</string>
     <string name="ui_clear_this_draft">清空草稿？</string>
-    <string name="ui_cohere_transcribe_2_nano_runs_on_this">Cohere Transcribe 2 Nano · 在此裝置上</string>
     <string name="ui_collapse">收起</string>
     <string name="ui_confirm_delete_custom_words">刪除所有自定義詞彙？</string>
     <string name="ui_continue">繼續</string>
@@ -55,6 +54,7 @@
     <string name="ui_emoji_you_know">已掌握的表情符號：</string>
     <string name="ui_end_with_a_full_stop">末尾新增句號</string>
     <string name="ui_expand">展開</string>
+    <string name="ui_experimental">實驗性</string>
     <string name="ui_faster_by_typing">打字更快</string>
     <string name="ui_faster_by_voice">語音更快</string>
     <string name="ui_fill_with_assistant">用助手填寫</string>
@@ -75,6 +75,7 @@
     <string name="ui_how_would_you_say_it">你會怎麼說？</string>
     <string name="ui_imported">已匯入</string>
     <string name="ui_in_the_system_s_list_of_keyboards">在系統鍵盤列表中設定。</string>
+    <string name="ui_in_use">使用中</string>
     <string name="ui_key_help">長按字母檢視變體，長按空格鍵移動游標。</string>
     <string name="ui_key_sounds">按鍵音</string>
     <string name="ui_keyboard">鍵盤</string>
@@ -93,6 +94,7 @@
     <string name="ui_move_down">下移</string>
     <string name="ui_move_up">上移</string>
     <string name="ui_my_words">我的說法</string>
+    <string name="ui_nano_summary">4.5 億引數。支援 14 種語言聽寫、自動標點和去除語氣詞。</string>
     <string name="ui_new_note">新建筆記</string>
     <string name="ui_new_phrase">地址、電郵、常用回覆…</string>
     <string name="ui_next">下一個</string>
@@ -137,6 +139,7 @@
     <string name="ui_show_prompt">顯示提示詞</string>
     <string name="ui_show_text_while_speaking">說話時顯示文字</string>
     <string name="ui_skip">跳過</string>
+    <string name="ui_source_code_and_licenses">原始碼與授權條款</string>
     <string name="ui_speaking">說話</string>
     <string name="ui_speech">語音輸入</string>
     <string name="ui_speech_model">語音識別模型</string>
@@ -160,6 +163,7 @@
     <string name="ui_the_text_changed_since_the_dictation">聽寫後文字已更改</string>
     <string name="ui_this_phone_does_not_record_at_16">不支援 16 kHz 錄音。</string>
     <string name="ui_tidy_transcript">省略語氣詞</string>
+    <string name="ui_tinyasr_summary">小巧快速。混合兩種語言說話時，比 Nano 更容易寫錯或漏掉詞語。</string>
     <string name="ui_transcribing_status">正在轉寫…</string>
     <string name="ui_transcription_failed">轉寫失敗</string>
     <string name="ui_try_again">重試</string>
@@ -171,6 +175,7 @@
     <string name="ui_type_what_you_would_say">輸入你要說的話</string>
     <string name="ui_typing">打字</string>
     <string name="ui_undo_dictation">撤銷語音輸入</string>
+    <string name="ui_use">使用</string>
     <string name="ui_use_my_words">使用我的說法：</string>
     <string name="ui_use_this_command">使用此指令</string>
     <string name="ui_use_try_it_in_dictionary_to_check">詞典 → 試一試</string>

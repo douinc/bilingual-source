@@ -23,7 +23,6 @@
     <string name="ui_choose_your_languages">言語を選択</string>
     <string name="ui_clear_draft">下書きを消去</string>
     <string name="ui_clear_this_draft">下書きを消去しますか？</string>
-    <string name="ui_cohere_transcribe_2_nano_runs_on_this">Cohere Transcribe 2 Nano · この端末上</string>
     <string name="ui_collapse">折りたたむ</string>
     <string name="ui_confirm_delete_custom_words">登録した単語をすべて削除しますか？</string>
     <string name="ui_continue">続ける</string>
@@ -55,6 +54,7 @@
     <string name="ui_emoji_you_know">覚えた絵文字:</string>
     <string name="ui_end_with_a_full_stop">末尾に句点を付ける</string>
     <string name="ui_expand">展開</string>
+    <string name="ui_experimental">試験版</string>
     <string name="ui_faster_by_typing">入力のほうが速い</string>
     <string name="ui_faster_by_voice">声のほうが速い</string>
     <string name="ui_fill_with_assistant">AIで入力</string>
@@ -75,6 +75,7 @@
     <string name="ui_how_would_you_say_it">何と言いますか？</string>
     <string name="ui_imported">読み込み済み</string>
     <string name="ui_in_the_system_s_list_of_keyboards">システムのキーボード一覧で設定します。</string>
+    <string name="ui_in_use">使用中</string>
     <string name="ui_key_help">文字を長押しすると候補が表示されます。空白キーを長押ししてカーソルを移動します。</string>
     <string name="ui_key_sounds">キーの操作音</string>
     <string name="ui_keyboard">キーボード</string>
@@ -93,6 +94,7 @@
     <string name="ui_move_down">下へ移動</string>
     <string name="ui_move_up">上へ移動</string>
     <string name="ui_my_words">自分の言葉</string>
+    <string name="ui_nano_summary">4.5億パラメータ。14言語の音声入力、句読点の追加、言いよどみの除去。</string>
     <string name="ui_new_note">新規メモ</string>
     <string name="ui_new_phrase">住所、メール、よく使う返信…</string>
     <string name="ui_next">次へ</string>
@@ -137,6 +139,7 @@
     <string name="ui_show_prompt">プロンプトを表示</string>
     <string name="ui_show_text_while_speaking">話しながらテキストを表示</string>
     <string name="ui_skip">スキップ</string>
+    <string name="ui_source_code_and_licenses">ソースコードとライセンス</string>
     <string name="ui_speaking">音声</string>
     <string name="ui_speech">音声入力</string>
     <string name="ui_speech_model">音声認識モデル</string>
@@ -160,6 +163,7 @@
     <string name="ui_the_text_changed_since_the_dictation">音声入力後にテキストが変更されました</string>
     <string name="ui_this_phone_does_not_record_at_16">16 kHz で録音できません。</string>
     <string name="ui_tidy_transcript">フィラーを省く</string>
+    <string name="ui_tinyasr_summary">小さくて高速です。言語を混ぜて話すと、Nano より単語の間違いや抜けが多くなります。</string>
     <string name="ui_transcribing_status">文字起こし中…</string>
     <string name="ui_transcription_failed">文字起こしに失敗しました</string>
     <string name="ui_try_again">再試行</string>
@@ -171,6 +175,7 @@
     <string name="ui_type_what_you_would_say">話す内容を入力</string>
     <string name="ui_typing">入力</string>
     <string name="ui_undo_dictation">音声入力を取り消す</string>
+    <string name="ui_use">使用する</string>
     <string name="ui_use_my_words">自分の言い方を使う:</string>
     <string name="ui_use_this_command">このコマンドを使う</string>
     <string name="ui_use_try_it_in_dictionary_to_check">辞書 → 試す</string>

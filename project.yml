@@ -10,8 +10,8 @@ settings:
     DEVELOPMENT_TEAM: HD35YQ72U4
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.4"
-    CURRENT_PROJECT_VERSION: "10"
+    MARKETING_VERSION: "1.5"
+    CURRENT_PROJECT_VERSION: "11"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 packages:
   # Replaces the package of that name that sherpa-onnx fetches; the file says why.
@@ -36,8 +36,17 @@ targets:
       - package: FluidAudio
       - package: sherpa-onnx
       - target: BilingualKeyboard
+    preBuildScripts: &tinyasr
+      - name: Compile TinyASR
+        script: '"$SRCROOT/scripts/build-tinyasr.sh" ios'
+        basedOnDependencyAnalysis: false # Cargo knows what changed.
+        outputFiles: [$(TARGET_TEMP_DIR)/libtinyasr.a]
     settings:
       base:
+        ENABLE_USER_SCRIPT_SANDBOXING: NO # Cargo reads the whole of Vendor/tinyasr and may fetch its compiler.
+        SWIFT_INCLUDE_PATHS: $(SRCROOT)/Vendor/tinyasr/include
+        LIBRARY_SEARCH_PATHS: $(inherited) $(TARGET_TEMP_DIR)
+        OTHER_LDFLAGS: $(inherited) -ltinyasr
         PRODUCT_BUNDLE_IDENTIFIER: so.dou.bilingual
         PROVISIONING_PROFILE_SPECIFIER: "$(BILINGUAL_PROFILE)" # Set by scripts/upload-ios.sh; empty means automatic.
         TARGETED_DEVICE_FAMILY: "1"
@@ -71,8 +80,13 @@ targets:
       - Shared
     dependencies:
       - package: FluidAudio
+    preBuildScripts: *tinyasr
     settings:
       base:
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        SWIFT_INCLUDE_PATHS: $(SRCROOT)/Vendor/tinyasr/include
+        LIBRARY_SEARCH_PATHS: $(inherited) $(TARGET_TEMP_DIR)
+        OTHER_LDFLAGS: $(inherited) -ltinyasr
         PRODUCT_BUNDLE_IDENTIFIER: so.dou.bilingual.keyboard
         PROVISIONING_PROFILE_SPECIFIER: "$(KEYBOARD_PROFILE)" # Set by scripts/upload-ios.sh; empty means automatic.
         TARGETED_DEVICE_FAMILY: "1"

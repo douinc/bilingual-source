@@ -40,10 +40,16 @@ object Dictation {
     }
 
     private lateinit var context: Context
-    lateinit var store: ModelStore
-        private set
-    lateinit var engine: SpeechEngine
-        private set
+    private lateinit var nano: Pair<ModelStore, SpeechEngine>
+    private lateinit var tiny: Pair<TinyStore, SpeechEngine>
+
+    private fun parts(model: SpeechModel): Pair<ModelFiles, SpeechEngine> = if (model == SpeechModel.TINY) tiny else nano
+
+    fun store(model: SpeechModel): ModelFiles = parts(model).first
+
+    /** Of the model in use. */
+    val store: ModelFiles get() = store(Settings.speechModel)
+    val engine: SpeechEngine get() = parts(Settings.speechModel).second
 
     private val main = Handler(Looper.getMainLooper())
 
@@ -96,8 +102,8 @@ object Dictation {
 
     fun init(context: Context) {
         this.context = context.applicationContext
-        store = ModelStore(this.context)
-        engine = CohereEngine(store)
+        nano = ModelStore(this.context).let { it to CohereEngine(it) }
+        tiny = TinyStore(this.context).let { it to TinyEngine(it) }
     }
 
     val level: Float get() = recorder.level
@@ -112,8 +118,29 @@ object Dictation {
                 else -> null
             }
 
+    /** Changes the model, between dictations. One is in memory at a time: the other gives its back. */
+    fun use(model: SpeechModel) {
+        if (state != State.IDLE || model == Settings.speechModel) return
+        val old = engine
+        Settings.speechModel = model
+        worker.execute { old.unload() }
+        preload()
+        changed()
+    }
+
+    fun delete(model: SpeechModel) {
+        if (state != State.IDLE) return
+        val (files, engine) = parts(model)
+        worker.execute {
+            engine.unload()
+            files.delete()
+            main.post { changed() }
+        }
+    }
+
     /** Has the model in memory before the first dictation. */
     fun preload() {
+        val engine = engine
         if (blocker != null || engine.isLoaded) return
         worker.execute {
             runCatching { engine.load() }.onFailure { Log.w(TAG, "loading the model failed", it) }
@@ -123,6 +150,7 @@ object Dictation {
     /** Lets the model go, when nothing has dictated for a while: it is the app's largest piece of memory. */
     fun unloadIfIdle() {
         if (state != State.IDLE) return
+        val engine = engine
         worker.execute { if (state == State.IDLE) engine.unload() }
     }
 
@@ -160,6 +188,7 @@ object Dictation {
             finish()
             return
         }
+        val engine = engine
         if (!Settings.liveText || livePassRunning || !engine.isLoaded) return
         val seconds = recorder.seconds
         if (seconds - liveAudioAt < 1.0 || seconds > LIVE_SECONDS) return
@@ -199,6 +228,7 @@ object Dictation {
         }
         state = State.TRANSCRIBING
         changed()
+        val engine = engine
         val current = generation
         val language = Settings.languageMode
         val pair = Settings.languages

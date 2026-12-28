@@ -2,11 +2,12 @@ package so.dou.bilingual.speech
 
 import so.dou.bilingual.uiText
 import so.dou.bilingual.R
+import so.dou.bilingual.Settings
 import android.os.Handler
 import android.os.Looper
 import kotlin.concurrent.thread
 
-/** The one download of the speech model, which goes on while the app's screens come and go. */
+/** The one download of a speech model, which goes on while the app's screens come and go. */
 object ModelDownload {
     sealed class State {
         data object Idle : State()
@@ -16,16 +17,21 @@ object ModelDownload {
 
     var state: State = State.Idle
         private set
+
+    /** What the state is about. */
+    var model = SpeechModel.NANO
+        private set
     var onChange: (() -> Unit)? = null
 
     private val main = Handler(Looper.getMainLooper())
     @Volatile private var cancelled = false
 
-    fun start() {
+    fun start(model: SpeechModel = Settings.speechModel) {
         if (state is State.Running) return
         cancelled = false
-        set(State.Running(0, ModelStore.TOTAL_BYTES))
-        val store = Dictation.store
+        this.model = model
+        val store = Dictation.store(model)
+        set(State.Running(0, store.totalBytes))
         thread(name = "model-download") {
             var last = 0L
             val result = runCatching {
@@ -44,7 +50,7 @@ object ModelDownload {
             main.post {
                 val error = result.exceptionOrNull()
                 set(if (error == null || cancelled) State.Idle else State.Failed(error.message ?: uiText(R.string.ui_the_download_failed)))
-                if (store.isDownloaded) Dictation.preload()
+                if (store.isDownloaded && model == Settings.speechModel) Dictation.preload()
             }
         }
     }

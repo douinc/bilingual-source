@@ -23,7 +23,6 @@
     <string name="ui_choose_your_languages">Escolha seus idiomas</string>
     <string name="ui_clear_draft">Limpar rascunho</string>
     <string name="ui_clear_this_draft">Limpar rascunho?</string>
-    <string name="ui_cohere_transcribe_2_nano_runs_on_this">Cohere Transcribe 2 Nano · Neste dispositivo</string>
     <string name="ui_collapse">Recolher</string>
     <string name="ui_confirm_delete_custom_words">Excluir todas as suas palavras?</string>
     <string name="ui_continue">Continuar</string>
@@ -55,6 +54,7 @@
     <string name="ui_emoji_you_know">Emojis que você sabe:</string>
     <string name="ui_end_with_a_full_stop">Terminar com ponto final</string>
     <string name="ui_expand">Expandir</string>
+    <string name="ui_experimental">Experimental</string>
     <string name="ui_faster_by_typing">mais rápido digitando</string>
     <string name="ui_faster_by_voice">mais rápido com a voz</string>
     <string name="ui_fill_with_assistant">Preencher com assistente</string>
@@ -75,6 +75,7 @@
     <string name="ui_how_would_you_say_it">Como você diria?</string>
     <string name="ui_imported">Importadas</string>
     <string name="ui_in_the_system_s_list_of_keyboards">Na lista de teclados do sistema.</string>
+    <string name="ui_in_use">Em uso</string>
     <string name="ui_key_help">Segure uma letra para ver variantes ou a barra de espaço para mover o cursor.</string>
     <string name="ui_key_sounds">Som das teclas</string>
     <string name="ui_keyboard">Teclado</string>
@@ -93,6 +94,7 @@
     <string name="ui_move_down">Mover para baixo</string>
     <string name="ui_move_up">Mover para cima</string>
     <string name="ui_my_words">Minhas palavras</string>
+    <string name="ui_nano_summary">450 milhões de parâmetros. Ditado em 14 idiomas, pontuação e remoção de hesitações.</string>
     <string name="ui_new_note">Nova nota</string>
     <string name="ui_new_phrase">Endereço, e-mail, uma resposta…</string>
     <string name="ui_next">Próximo</string>
@@ -137,6 +139,7 @@
     <string name="ui_show_prompt">Mostrar prompt</string>
     <string name="ui_show_text_while_speaking">Mostrar texto enquanto falo</string>
     <string name="ui_skip">Pular</string>
+    <string name="ui_source_code_and_licenses">Código-fonte e licenças</string>
     <string name="ui_speaking">Falando</string>
     <string name="ui_speech">Ditado</string>
     <string name="ui_speech_model">Modelo de voz</string>
@@ -160,6 +163,7 @@
     <string name="ui_the_text_changed_since_the_dictation">Texto alterado após o ditado</string>
     <string name="ui_this_phone_does_not_record_at_16">Gravação a 16 kHz não suportada.</string>
     <string name="ui_tidy_transcript">Omitir hesitações</string>
+    <string name="ui_tinyasr_summary">Pequeno e rápido. Ao misturar idiomas, erra ou omite palavras com mais frequência que o Nano.</string>
     <string name="ui_transcribing_status">Transcrevendo…</string>
     <string name="ui_transcription_failed">Falha na transcrição</string>
     <string name="ui_try_again">Tentar novamente</string>
@@ -171,6 +175,7 @@
     <string name="ui_type_what_you_would_say">Digite o que você diria</string>
     <string name="ui_typing">Digitando</string>
     <string name="ui_undo_dictation">Desfazer ditado</string>
+    <string name="ui_use">Usar</string>
     <string name="ui_use_my_words">Usar minhas palavras:</string>
     <string name="ui_use_this_command">Usar este comando</string>
     <string name="ui_use_try_it_in_dictionary_to_check">Dicionário → Testar</string>

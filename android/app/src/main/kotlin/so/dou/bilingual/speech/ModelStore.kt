@@ -8,6 +8,22 @@ import java.io.RandomAccessFile
 import java.net.HttpURLConnection
 import java.net.URL
 
+/** The files a speech model needs on the phone. */
+interface ModelFiles {
+    val isDownloaded: Boolean
+
+    /** The size of the whole download. */
+    val totalBytes: Long
+
+    /**
+     * Downloads what is missing. `progress` gets the bytes there are and the bytes there will
+     * be. Blocks: call it off the main thread.
+     */
+    fun download(progress: (done: Long, total: Long) -> Unit, isCancelled: () -> Boolean)
+
+    fun delete()
+}
+
 /**
  * The files of Cohere Transcribe 2 Nano as sherpa-onnx takes them: an ONNX export with
  * 4-bit weights, about 480 MB, kept in the app's files and out of backups.
@@ -16,7 +32,7 @@ import java.net.URL
  * shared decoder tensor once. It is pinned to one revision, so what is downloaded cannot
  * change under the app.
  */
-class ModelStore(context: Context) {
+class ModelStore(context: Context) : ModelFiles {
     data class Part(val name: String, val bytes: Long)
 
     val directory = File(context.noBackupFilesDir, "models/cohere-transcribe-2-nano-int4")
@@ -27,19 +43,18 @@ class ModelStore(context: Context) {
     /** Names the revision a partial download came from, so another revision never resumes it. */
     private val partial = File(directory, ".revision")
 
-    val isDownloaded: Boolean get() = marker.exists()
+    override val totalBytes: Long get() = TOTAL_BYTES
+
+    override val isDownloaded: Boolean get() = marker.exists()
 
     fun file(name: String) = File(directory, name)
 
-    fun delete() {
+    override fun delete() {
         directory.deleteRecursively()
     }
 
-    /**
-     * Downloads what is missing, going on where an earlier try stopped. `progress` gets the
-     * bytes there are and the bytes there will be. Blocks: call it off the main thread.
-     */
-    fun download(progress: (done: Long, total: Long) -> Unit, isCancelled: () -> Boolean) {
+    /** Goes on where an earlier try stopped. */
+    override fun download(progress: (done: Long, total: Long) -> Unit, isCancelled: () -> Boolean) {
         if (!marker.exists() && (!partial.exists() || partial.readText() != REVISION)) {
             directory.deleteRecursively()
         }

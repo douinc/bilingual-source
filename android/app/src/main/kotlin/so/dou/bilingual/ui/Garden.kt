@@ -121,7 +121,7 @@ internal fun Pages(activity: MainActivity, page: Page, back: () -> Unit, navigat
                         }
                         when (page) {
                             Page.Home -> HomeScreen(activity, navigate)
-                            Page.Settings -> SettingsScreen(navigate)
+                            Page.Settings -> SettingsScreen(activity, navigate)
                             Page.Keyboard -> KeyboardScreen(navigate)
                             Page.Phrases -> PhrasesScreen()
                             Page.Dictionary -> DictionaryScreen(activity, navigate)

@@ -11,6 +11,7 @@ import so.dou.bilingual.core.Language
 import so.dou.bilingual.core.LanguageMode
 import so.dou.bilingual.core.Lexicon
 import so.dou.bilingual.core.LexiconEntry
+import so.dou.bilingual.speech.SpeechModel
 
 /**
  * What the app sets and the keyboard reads. On Android both are one app in one process, so
@@ -38,6 +39,10 @@ object Settings {
     var languageMode: LanguageMode
         get() = LanguageMode.of(prefs.getString("languageMode", "") ?: "", languages)
         set(value) = prefs.edit().putString("languageMode", value.rawValue).apply()
+
+    var speechModel: SpeechModel
+        get() = SpeechModel.entries.firstOrNull { it.rawValue == prefs.getString("selectedEngine", "") } ?: SpeechModel.NANO
+        set(value) = prefs.edit().putString("selectedEngine", value.rawValue).apply()
 
     var keyClicks by Flag("keyboardClicks")
     var autoCapitalize by Flag("keyboardAutoCapitalize")

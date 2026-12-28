@@ -23,7 +23,6 @@
     <string name="ui_choose_your_languages">Choose your languages</string>
     <string name="ui_clear_draft">Clear draft</string>
     <string name="ui_clear_this_draft">Clear this draft?</string>
-    <string name="ui_cohere_transcribe_2_nano_runs_on_this">Cohere Transcribe 2 Nano runs on this phone.</string>
     <string name="ui_collapse">Collapse</string>
     <string name="ui_confirm_delete_custom_words">Delete all custom words?</string>
     <string name="ui_continue">Continue</string>
@@ -55,6 +54,7 @@
     <string name="ui_emoji_you_know">Emoji you know:</string>
     <string name="ui_end_with_a_full_stop">End with a full stop</string>
     <string name="ui_expand">Expand</string>
+    <string name="ui_experimental">Experimental</string>
     <string name="ui_faster_by_typing">faster by typing</string>
     <string name="ui_faster_by_voice">faster by voice</string>
     <string name="ui_fill_with_assistant">Fill with assistant</string>
@@ -75,6 +75,7 @@
     <string name="ui_how_would_you_say_it">How would you say it?</string>
     <string name="ui_imported">Imported</string>
     <string name="ui_in_the_system_s_list_of_keyboards">In the system\'s list of keyboards.</string>
+    <string name="ui_in_use">In use</string>
     <string name="ui_key_help">Hold a letter to see available variants. Hold the space bar to move the cursor.</string>
     <string name="ui_key_sounds">Key sounds</string>
     <string name="ui_keyboard">Keyboard</string>
@@ -93,6 +94,7 @@
     <string name="ui_move_down">Move down</string>
     <string name="ui_move_up">Move up</string>
     <string name="ui_my_words">My words</string>
+    <string name="ui_nano_summary">450M parameters. Supports dictation in 14 languages, punctuates, and can leave out filler words.</string>
     <string name="ui_new_note">New note</string>
     <string name="ui_new_phrase">Address, email, a reply…</string>
     <string name="ui_next">Next</string>
@@ -137,6 +139,7 @@
     <string name="ui_show_prompt">Show prompt</string>
     <string name="ui_show_text_while_speaking">Show text while speaking</string>
     <string name="ui_skip">Skip</string>
+    <string name="ui_source_code_and_licenses">Source code and licenses</string>
     <string name="ui_speaking">Speaking</string>
     <string name="ui_speech">Speech</string>
     <string name="ui_speech_model">Speech model</string>
@@ -160,6 +163,7 @@
     <string name="ui_the_text_changed_since_the_dictation">The text changed since the dictation.</string>
     <string name="ui_this_phone_does_not_record_at_16">This phone does not record at 16 kHz.</string>
     <string name="ui_tidy_transcript">Tidy transcript</string>
+    <string name="ui_tinyasr_summary">Small and fast. When you mix languages, it misspells or misses words more often than Nano.</string>
     <string name="ui_transcribing_status">Transcribing…</string>
     <string name="ui_transcription_failed">Transcription failed</string>
     <string name="ui_try_again">Try again</string>
@@ -171,6 +175,7 @@
     <string name="ui_type_what_you_would_say">Type what you would say</string>
     <string name="ui_typing">Typing</string>
     <string name="ui_undo_dictation">Undo dictation</string>
+    <string name="ui_use">Use</string>
     <string name="ui_use_my_words">Use my words:</string>
     <string name="ui_use_this_command">Use this command</string>
     <string name="ui_use_try_it_in_dictionary_to_check">Use Try it in Dictionary to check a shortcut.</string>

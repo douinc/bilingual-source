@@ -10,6 +10,7 @@ struct KeyboardSettingsView: View {
     @State private var autoCapitalize = SharedSettings.autoCapitalize
     @State private var periodShortcut = SharedSettings.periodShortcut
     @State private var inKeyboard = SharedSettings.inKeyboardDictation
+    @State private var tiny = SharedSettings.tinyInKeyboard
 
     var body: some View {
         Form {
@@ -46,6 +47,13 @@ struct KeyboardSettingsView: View {
             Section {
                 Toggle(UIStrings.text("ui_dictate_without_the_app"), isOn: $inKeyboard)
                     .accessibilityIdentifier("inKeyboardDictation")
+                if inKeyboard {
+                    Picker(UIStrings.text("ui_model"), selection: $tiny) {
+                        Text(EngineID.tinyASR.title).tag(true)
+                        Text("Nano").tag(false)
+                    }
+                    .accessibilityIdentifier("keyboardModel")
+                }
             } header: {
                 Text(UIStrings.text("ui_dictation"))
             } footer: {
@@ -91,10 +99,13 @@ struct KeyboardSettingsView: View {
         .onChange(of: autoCapitalize) { _, value in SharedSettings.autoCapitalize = value }
         .onChange(of: periodShortcut) { _, value in SharedSettings.periodShortcut = value }
         .onChange(of: inKeyboard) { _, value in SharedSettings.inKeyboardDictation = value }
+        .onChange(of: tiny) { _, value in SharedSettings.tinyInKeyboard = value }
     }
 
     private func save() {
         guard first != second else { return }
         SharedSettings.languages = [first, second]
+        // TinyASR may need another model for them.
+        Task { await EngineManager.shared.refresh() }
     }
 }

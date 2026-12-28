@@ -251,6 +251,7 @@ extension HomeView {
                 }
                 .accessibilityIdentifier("replayOnboarding")
                 Link(UIStrings.text("ui_privacy_policy"), destination: URL(string: "https://bilingual.dou.so/privacy/")!)
+                Link(UIStrings.text("ui_source_code_and_licenses"), destination: URL(string: "https://github.com/douinc/bilingual-source")!)
             }
 
             Section(UIStrings.text("ui_speech_model")) {

@@ -24,7 +24,7 @@ import so.dou.bilingual.Settings
 import so.dou.bilingual.core.LanguageMode
 import so.dou.bilingual.speech.Dictation
 import so.dou.bilingual.speech.ModelDownload
-import so.dou.bilingual.speech.ModelStore
+import so.dou.bilingual.speech.SpeechModel
 
 @Composable
 fun HomeScreen(activity: MainActivity, navigate: (Page) -> Unit) {
@@ -136,7 +136,7 @@ fun HomeScreen(activity: MainActivity, navigate: (Page) -> Unit) {
 }
 
 @Composable
-fun SettingsScreen(navigate: (Page) -> Unit) {
+fun SettingsScreen(activity: MainActivity, navigate: (Page) -> Unit) {
     val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
     val pair = Settings.languages
     var mode by remember { mutableStateOf(Settings.languageMode) }
@@ -150,6 +150,16 @@ fun SettingsScreen(navigate: (Page) -> Unit) {
             Destination(R.drawable.ic_replay, uiText(R.string.ui_replay_onboarding)) { navigate(Page.Replay) }
             HorizontalDivider()
             TextButton(onClick = { uriHandler.openUri("https://bilingual.dou.so/privacy/") }) { Text(uiText(R.string.ui_privacy_policy)) }
+            HorizontalDivider()
+            TextButton(onClick = { uriHandler.openUri("https://github.com/douinc/bilingual-source") }) { Text(uiText(R.string.ui_source_code_and_licenses)) }
+        }
+        Section(uiText(R.string.ui_speech_model)) {
+            key(activity.revision) {
+                SpeechModel.entries.forEachIndexed { index, model ->
+                    if (index > 0) HorizontalDivider()
+                    ModelRow(model)
+                }
+            }
         }
         Section(uiText(R.string.ui_speech)) {
             for (choice in LanguageMode.choices(pair)) {
@@ -162,7 +172,37 @@ fun SettingsScreen(navigate: (Page) -> Unit) {
             Toggle(uiText(R.string.ui_tidy_transcript), uiText(R.string.ui_leave_out_fillers_and_false_starts), { Settings.cleanTranscript }) { Settings.cleanTranscript = it }
             Toggle(uiText(R.string.ui_end_with_a_full_stop), uiText(R.string.ui_off_chat_messages_end_without_one), { Settings.finalFullStop }) { Settings.finalFullStop = it }
             Toggle(uiText(R.string.ui_show_text_while_speaking), uiText(R.string.ui_uses_more_battery_while_recording), { Settings.liveText }) { Settings.liveText = it }
-            Caption(uiText(R.string.ui_cohere_transcribe_2_nano_runs_on_this))
+        }
+    }
+}
+
+@Composable
+private fun ModelRow(model: SpeechModel) {
+    val store = Dictation.store(model)
+    val download = ModelDownload.state
+    val mine = ModelDownload.model == model
+    val idle = Dictation.state == Dictation.State.IDLE
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(model.title, Modifier.weight(1f), fontWeight = FontWeight.Medium)
+        Text("${store.totalBytes / 1_000_000} MB", style = MaterialTheme.typography.bodySmall)
+    }
+    if (model == SpeechModel.TINY) {
+        Text(uiText(R.string.ui_experimental), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.tertiary)
+    }
+    Caption(uiText(if (model == SpeechModel.TINY) R.string.ui_tinyasr_summary else R.string.ui_nano_summary))
+    if (mine && download is ModelDownload.State.Failed) Text(download.message, color = MaterialTheme.colorScheme.error)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        if (mine && download is ModelDownload.State.Running) {
+            LinearProgressIndicator(progress = { download.done.toFloat() / download.total }, modifier = Modifier.weight(1f))
+            TextButton({ ModelDownload.cancel() }) { Text(uiText(R.string.ui_stop)) }
+        } else if (!store.isDownloaded) {
+            FilledTonalButton({ ModelDownload.start(model) }, enabled = download !is ModelDownload.State.Running) {
+                Text(uiText(R.string.ui_download))
+            }
+        } else {
+            if (model == Settings.speechModel) Text(uiText(R.string.ui_in_use), color = MaterialTheme.colorScheme.primary)
+            else Button({ Dictation.use(model) }, enabled = idle) { Text(uiText(R.string.ui_use)) }
+            TextButton({ Dictation.delete(model) }, enabled = idle) { Text(uiText(R.string.ui_delete)) }
         }
     }
 }
@@ -182,8 +222,8 @@ private class Step(
 )
 
 private fun setupSteps(activity: MainActivity): List<Step> {
-    val megabytes = ModelStore.TOTAL_BYTES / 1_000_000
-    val download = ModelDownload.state
+    val megabytes = Dictation.store.totalBytes / 1_000_000
+    val download = ModelDownload.state.takeIf { ModelDownload.model == Settings.speechModel }
     val model =
         when {
             Dictation.store.isDownloaded -> Step(uiText(R.string.ui_speech_model), done = true)

@@ -47,11 +47,11 @@ enum PassMarker {
 }
 
 /// Dictation that runs in the keyboard alone, for when the app is not running: the
-/// microphone through a hidden web view, and Cohere Transcribe 2 Nano loaded from the files
-/// the app downloaded.
+/// microphone through a hidden web view, and TinyASR or Cohere Transcribe 2 Nano loaded from
+/// the files the app downloaded (`KeyboardSpeech`).
 ///
 /// One for the whole process: iOS makes a new keyboard view controller again and again and
-/// keeps old ones around, and each model in memory takes about 60 MB of the 178 MB a
+/// keeps old ones around, and each model in memory takes 50 to 60 MB of the 178 MB a
 /// keyboard may use (measured on an iPhone 18 Pro) before the system ends it.
 @MainActor
 final class LocalDictation {
@@ -83,7 +83,11 @@ final class LocalDictation {
     var onFinished: ((Outcome) -> Void)?
 
     private let capture = WebMicCapture()
-    private let runner = CohereRunner(model: .transcribe2Nano)
+    private let tiny = TinyKeyboardSpeech()
+    private let nano = CohereRunner(model: .transcribe2Nano)
+    private lazy var runner: KeyboardSpeech = nano
+    /// The model used before, until its memory is given back.
+    private var retired: KeyboardSpeech?
     private var samples: [Float] = []
     private var loadTask: Task<Void, Error>?
     private var liveTask: Task<Void, Never>?
@@ -98,25 +102,18 @@ final class LocalDictation {
     private var livePasses = 0
     private var liveSkipped = 0
 
-    /// How long one dictation may be here, by what the device gives a keyboard: 15 s with
-    /// 172 MB or more (an iPhone 18 Pro gives 177), 10 s with less, and none below 160 MB,
-    /// where a pass of the model does not fit at all. Short takes keep the passes few and
-    /// the text they pile up small; the app's own session has no such limit.
-    static let maxSeconds: Int = {
+    /// What the device gives a keyboard, in megabytes; nil on a simulator, which reports no
+    /// limit (0).
+    private static let limitMB: Double? = {
         let available = Memory.availableMB()
-        // No limit is reported (0) on a simulator.
-        guard available != 0 else { return 15 }
-        let limit = Memory.footprintMB() + available
-        return limit >= 172 ? 15 : limit >= 160 ? 10 : 0
+        return available == 0 ? nil : Memory.footprintMB() + available
     }()
+
+    /// How long one dictation may be here. Short takes keep the passes few and the text they
+    /// pile up small; the app's own session has no such limit.
+    private var maxSeconds: Int { Self.limitMB.map(runner.maxSeconds) ?? 15 }
     private static let liveWindowSeconds = 28
-    /// What one pass of the model costs while it runs. iOS ends a keyboard that uses more
-    /// than 177 MB (iPhone 18 Pro, iOS 27). Nano's encoder takes a fixed 35 s window, and
-    /// on the CPU that costs 126 MB for the length of a pass, whatever was said; the loaded
-    /// model itself is 14 MB.
-    nonisolated private static let passMB = 126.0
-    nonisolated private static let modelMB = 14.0
-    /// What a pass must have free on top of `passMB`. A live pass only shows text, yet if it
+    /// What a pass must have free on top of the model's `passMB`. A live pass only shows text, yet if it
     /// takes the keyboard over the limit the whole dictation is lost with it: so it needs a
     /// wide margin, and without one it is skipped. The final pass is the one that matters,
     /// and the microphone is off by then: it needs less, and makes room by loading the
@@ -141,8 +138,8 @@ final class LocalDictation {
     /// every core and a spike of memory while the microphone runs, for text that is only
     /// shown. The final pass lets go of the model and what has piled up around it, and
     /// loads it again.
-    nonisolated private static func makeRoom(_ runner: CohereRunner, live: Bool) async -> Bool {
-        let needed = passMB + (live ? liveMarginMB : finalMarginMB)
+    nonisolated private static func makeRoom(_ runner: KeyboardSpeech, live: Bool) async -> Bool {
+        let needed = runner.passMB + (live ? liveMarginMB : finalMarginMB)
         if runner.isLoaded {
             if hasRoom(for: needed) { return true }
             if live { return false }
@@ -153,8 +150,8 @@ final class LocalDictation {
             await Task.yield()
             KeyboardLog.write(String(format: "model reloaded for room: %.0f -> %.0f MB available", before, Memory.availableMB()))
         }
-        guard hasRoom(for: needed + modelMB) else { return false }
-        return (try? await runner.load(warmUp: false)) != nil
+        guard hasRoom(for: needed + runner.modelMB) else { return false }
+        return (try? await runner.prepare(warmUp: false)) != nil
     }
 
     /// Runs one pass with a marker left for the next process in case this one dies in it.
@@ -190,28 +187,46 @@ final class LocalDictation {
     /// Access, which the caller has checked.
     func unavailableReason() -> String? {
         guard SharedSettings.inKeyboardDictation else { return "turned off" }
-        guard Self.maxSeconds > 0 else { return "this device gives a keyboard too little memory" }
+        choose()
+        guard maxSeconds > 0 else { return "this device gives a keyboard too little memory" }
         guard runner.isDownloaded else { return "model not downloaded" }
         if injectedClip != nil { return nil }
         guard AVAudioApplication.shared.recordPermission == .granted else { return "microphone not allowed" }
         // With the model loaded, room can still be made by loading it anew.
-        if !Self.hasRoom(for: Self.passMB + Self.finalMarginMB), !runner.isLoaded || state != .idle {
+        if !Self.hasRoom(for: runner.passMB + Self.finalMarginMB), !(runner.isLoaded || retired != nil) || state != .idle {
             return String(format: "memory: %.0f MB left", Memory.availableMB())
         }
         return nil
     }
 
+    /// Takes the model the user chose, or the other one while only that is downloaded. The
+    /// app may have changed both since the last dictation.
+    private func choose() {
+        guard state == .idle, loadTask == nil else { return }
+        let order: [KeyboardSpeech] = SharedSettings.tinyInKeyboard ? [tiny, nano] : [nano, tiny]
+        guard let next = order.first(where: { $0.isDownloaded && (Self.limitMB.map($0.maxSeconds) ?? 1) > 0 }),
+            next !== runner
+        else { return }
+        KeyboardLog.write("model: \(next.name)")
+        if runner.isLoaded { retired = runner }
+        runner = next
+    }
+
     /// Loads the model and the microphone's page ahead of the first dictation.
     func preload() {
         if injectedClip == nil { capture.prepare() }
+        choose()
         guard !runner.isLoaded, loadTask == nil else { return }
         let runner = runner
+        let old = retired
+        retired = nil
         let before = (Memory.footprintMB(), Memory.availableMB())
         loadTask = Task.detached(priority: .userInitiated) {
+            if let old { await SpeechExecutor.run { old.unload() } }
             try await SpeechExecutor.run {
                 // The first, slow prediction is spent here only if it fits.
-                let warmUp = Self.hasRoom(for: Self.passMB + Self.finalMarginMB + Self.modelMB)
-                let took = try await Self.pass("load") { try await runner.load(warmUp: warmUp) }
+                let warmUp = Self.hasRoom(for: runner.passMB + Self.finalMarginMB + runner.modelMB)
+                let took = try await Self.pass("load") { try await runner.prepare(warmUp: warmUp) }
                 KeyboardLog.write(String(
                     format: "model loaded in %.2fs + %.2fs; footprint %.0f -> %.0f MB, available %.0f -> %.0f MB",
                     took.load, took.warmUp, before.0, Memory.footprintMB(), before.1, Memory.availableMB()))
@@ -367,8 +382,8 @@ final class LocalDictation {
 
     /// Seconds left of the running dictation.
     var remainingSeconds: Int {
-        guard let since = recordingSince, state == .recording else { return Self.maxSeconds }
-        return max(Int((Double(Self.maxSeconds) - Date().timeIntervalSince(since)).rounded(.up)), 0)
+        guard let since = recordingSince, state == .recording else { return maxSeconds }
+        return max(Int((Double(maxSeconds) - Date().timeIntervalSince(since)).rounded(.up)), 0)
     }
 
     /// Called several times a second while the keyboard is up: ends a dictation whose time
@@ -388,7 +403,7 @@ final class LocalDictation {
         guard state == .recording || state == .starting else { return }
         samples.append(contentsOf: chunk)
         meter.add(rms: rms, seconds: Double(chunk.count) / Double(Audio.sampleRate))
-        if samples.count >= (Self.maxSeconds + 1) * Audio.sampleRate { finish() }
+        if samples.count >= (maxSeconds + 1) * Audio.sampleRate { finish() }
     }
 
     private func captureFailed(_ reason: String) {

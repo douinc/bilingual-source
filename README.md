@@ -8,7 +8,10 @@ elsewhere, so the history between releases is not here.
 
 ## Build
 
-**Android**: JDK 17 or later and the Android SDK (platform 36).
+Both apps compile [TinyASR](Vendor/tinyasr/UPSTREAM.md) from source, which needs [rustup](https://rustup.rs).
+A Mac without it gets a private copy in `build/`.
+
+**Android**: JDK 17 or later and the Android SDK (platform 36, NDK 29.0.14206865).
 
 ```sh
 cd android
@@ -28,6 +31,8 @@ scripts/build.sh
 
 The speech models are not in this repository. The app downloads them from
 [DOU's Hugging Face account](https://huggingface.co/douinc).
+TinyASR's models, their float checkpoints and training code are in
+[this bucket](https://huggingface.co/buckets/douinc/TinyASR-bucket).
 
 ## License
 

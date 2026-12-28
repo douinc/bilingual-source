@@ -23,7 +23,6 @@
     <string name="ui_choose_your_languages">اختر لغتيك</string>
     <string name="ui_clear_draft">مسح المسودة</string>
     <string name="ui_clear_this_draft">مسح المسودة؟</string>
-    <string name="ui_cohere_transcribe_2_nano_runs_on_this">Cohere Transcribe 2 Nano · على هذا الجهاز</string>
     <string name="ui_collapse">طي</string>
     <string name="ui_confirm_delete_custom_words">حذف كل كلماتك المخصصة؟</string>
     <string name="ui_continue">متابعة</string>
@@ -55,6 +54,7 @@
     <string name="ui_emoji_you_know">الإيموجي الذي تعرفه:</string>
     <string name="ui_end_with_a_full_stop">إضافة نقطة في النهاية</string>
     <string name="ui_expand">توسيع</string>
+    <string name="ui_experimental">تجريبي</string>
     <string name="ui_faster_by_typing">أسرع بالكتابة</string>
     <string name="ui_faster_by_voice">أسرع بالصوت</string>
     <string name="ui_fill_with_assistant">تعبئة بالمساعد</string>
@@ -75,6 +75,7 @@
     <string name="ui_how_would_you_say_it">كيف تقوله؟</string>
     <string name="ui_imported">تم الاستيراد</string>
     <string name="ui_in_the_system_s_list_of_keyboards">في قائمة لوحات مفاتيح النظام.</string>
+    <string name="ui_in_use">قيد الاستخدام</string>
     <string name="ui_key_help">اضغط مطولًا على حرف لعرض البدائل أو على المسافة لتحريك المؤشر.</string>
     <string name="ui_key_sounds">صوت المفاتيح</string>
     <string name="ui_keyboard">لوحة المفاتيح</string>
@@ -93,6 +94,7 @@
     <string name="ui_move_down">نقل لأسفل</string>
     <string name="ui_move_up">نقل لأعلى</string>
     <string name="ui_my_words">كلماتي</string>
+    <string name="ui_nano_summary">٤٥٠ مليون معلمة. إملاء بـ١٤ لغة وترقيم وحذف كلمات الحشو.</string>
     <string name="ui_new_note">ملاحظة جديدة</string>
     <string name="ui_new_phrase">عنوان، بريد إلكتروني، رد…</string>
     <string name="ui_next">التالي</string>
@@ -137,6 +139,7 @@
     <string name="ui_show_prompt">عرض التعليمات</string>
     <string name="ui_show_text_while_speaking">عرض النص أثناء الكلام</string>
     <string name="ui_skip">تخطي</string>
+    <string name="ui_source_code_and_licenses">الشيفرة المصدرية والتراخيص</string>
     <string name="ui_speaking">بالصوت</string>
     <string name="ui_speech">الإملاء</string>
     <string name="ui_speech_model">نموذج التعرف على الكلام</string>
@@ -160,6 +163,7 @@
     <string name="ui_the_text_changed_since_the_dictation">تغير النص بعد الإملاء</string>
     <string name="ui_this_phone_does_not_record_at_16">التسجيل بتردد 16 كيلوهرتز غير مدعوم.</string>
     <string name="ui_tidy_transcript">حذف كلمات الحشو</string>
+    <string name="ui_tinyasr_summary">صغير وسريع. عند خلط اللغتين يخطئ في كتابة الكلمات أو يُسقطها أكثر من Nano.</string>
     <string name="ui_transcribing_status">جارٍ تحويل الصوت إلى نص…</string>
     <string name="ui_transcription_failed">فشل تحويل الصوت إلى نص</string>
     <string name="ui_try_again">إعادة المحاولة</string>
@@ -171,6 +175,7 @@
     <string name="ui_type_what_you_would_say">اكتب ما تنوي قوله</string>
     <string name="ui_typing">بالكتابة</string>
     <string name="ui_undo_dictation">التراجع عن الإملاء</string>
+    <string name="ui_use">استخدام</string>
     <string name="ui_use_my_words">استخدم كلماتي:</string>
     <string name="ui_use_this_command">استخدم هذا الأمر</string>
     <string name="ui_use_try_it_in_dictionary_to_check">القاموس → تجربة</string>

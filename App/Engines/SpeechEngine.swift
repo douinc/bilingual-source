@@ -4,6 +4,7 @@ import Foundation
 enum EngineID: String, CaseIterable, Codable, Identifiable {
     case cohereNano
     case cohereCompact
+    case tinyASR
     case cohere2B
     case apple
 
@@ -13,6 +14,7 @@ enum EngineID: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .cohereNano: return "Cohere Transcribe 2 Nano"
         case .cohereCompact: return "Nano Compact"
+        case .tinyASR: return "TinyASR"
         case .cohere2B: return "Cohere Transcribe 2"
         case .apple: return "Apple Speech"
         }
@@ -24,6 +26,8 @@ enum EngineID: String, CaseIterable, Codable, Identifiable {
             return UIStrings.text("ui_450m_parameters_supports_dictation_in_14_languages")
         case .cohereCompact:
             return UIStrings.text("ui_cohere_transcribe_2_nano_for_the_app")
+        case .tinyASR:
+            return UIStrings.text("ui_tinyasr_summary") + " " + UIStrings.text("ui_keyboard_alone_uses_tinyasr")
         case .cohere2B:
             return UIStrings.text("ui_2b_parameters_cohere_measures_about_half_the")
         case .apple:
@@ -35,15 +39,18 @@ enum EngineID: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .cohereNano: return "530 MB"
         case .cohereCompact: return "480 MB"
+        case .tinyASR:
+            // Depends on the languages: some share a model.
+            return "\(TinyFiles.needed(SharedSettings.languages).reduce(0) { $0 + $1.bytes } / 1_000_000) MB"
         case .cohere2B: return "4.3 GB"
         case .apple: return UIStrings.text("ui_system")
         }
     }
 
-    var isExperimental: Bool { self == .cohere2B || self == .cohereCompact }
+    var isExperimental: Bool { self == .cohere2B || self == .cohereCompact || self == .tinyASR }
 
     /// Fast enough to transcribe again and again while the user is still speaking.
-    var supportsLiveText: Bool { self == .cohereNano || self == .cohereCompact }
+    var supportsLiveText: Bool { self == .cohereNano || self == .cohereCompact || self == .tinyASR }
 }
 
 struct TranscribeOptions {

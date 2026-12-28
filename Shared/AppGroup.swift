@@ -143,6 +143,12 @@ enum SharedSettings {
         set { AppGroup.defaults.set(newValue, forKey: "inKeyboardDictation") }
     }
 
+    /// Which model that uses: TinyASR, or else Nano. The other one stands in until it is downloaded.
+    static var tinyInKeyboard: Bool {
+        get { flag("tinyInKeyboard") }
+        set { AppGroup.defaults.set(newValue, forKey: "tinyInKeyboard") }
+    }
+
     /// Show the text while the user is still speaking.
     static var liveText: Bool {
         get { flag("liveText") }

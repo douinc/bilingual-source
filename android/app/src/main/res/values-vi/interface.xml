@@ -23,7 +23,6 @@
     <string name="ui_choose_your_languages">Chọn ngôn ngữ</string>
     <string name="ui_clear_draft">Xóa bản nháp</string>
     <string name="ui_clear_this_draft">Xóa bản nháp?</string>
-    <string name="ui_cohere_transcribe_2_nano_runs_on_this">Cohere Transcribe 2 Nano · Trên thiết bị này</string>
     <string name="ui_collapse">Thu gọn</string>
     <string name="ui_confirm_delete_custom_words">Xóa tất cả từ tùy chỉnh?</string>
     <string name="ui_continue">Tiếp tục</string>
@@ -55,6 +54,7 @@
     <string name="ui_emoji_you_know">Emoji bạn biết:</string>
     <string name="ui_end_with_a_full_stop">Thêm dấu chấm cuối câu</string>
     <string name="ui_expand">Mở rộng</string>
+    <string name="ui_experimental">Thử nghiệm</string>
     <string name="ui_faster_by_typing">nhanh hơn khi gõ</string>
     <string name="ui_faster_by_voice">nhanh hơn bằng giọng nói</string>
     <string name="ui_fill_with_assistant">Điền bằng trợ lý</string>
@@ -75,6 +75,7 @@
     <string name="ui_how_would_you_say_it">Bạn sẽ nói thế nào?</string>
     <string name="ui_imported">Đã nhập</string>
     <string name="ui_in_the_system_s_list_of_keyboards">Trong danh sách bàn phím của hệ thống.</string>
+    <string name="ui_in_use">Đang dùng</string>
     <string name="ui_key_help">Nhấn giữ chữ cái để xem biến thể hoặc phím cách để di chuyển con trỏ.</string>
     <string name="ui_key_sounds">Âm phím</string>
     <string name="ui_keyboard">Bàn phím</string>
@@ -93,6 +94,7 @@
     <string name="ui_move_down">Chuyển xuống</string>
     <string name="ui_move_up">Chuyển lên</string>
     <string name="ui_my_words">Từ của tôi</string>
+    <string name="ui_nano_summary">450 triệu tham số. Đọc chính tả bằng 14 ngôn ngữ, thêm dấu câu và bỏ từ đệm.</string>
     <string name="ui_new_note">Ghi chú mới</string>
     <string name="ui_new_phrase">Địa chỉ, email, câu trả lời…</string>
     <string name="ui_next">Tiếp</string>
@@ -137,6 +139,7 @@
     <string name="ui_show_prompt">Hiện câu lệnh</string>
     <string name="ui_show_text_while_speaking">Hiện văn bản khi nói</string>
     <string name="ui_skip">Bỏ qua</string>
+    <string name="ui_source_code_and_licenses">Mã nguồn và giấy phép</string>
     <string name="ui_speaking">Nói</string>
     <string name="ui_speech">Đọc chính tả</string>
     <string name="ui_speech_model">Mô hình giọng nói</string>
@@ -160,6 +163,7 @@
     <string name="ui_the_text_changed_since_the_dictation">Văn bản đã thay đổi sau khi đọc chính tả</string>
     <string name="ui_this_phone_does_not_record_at_16">Không hỗ trợ ghi âm ở 16 kHz.</string>
     <string name="ui_tidy_transcript">Bỏ từ đệm</string>
+    <string name="ui_tinyasr_summary">Nhỏ và nhanh. Khi bạn nói xen kẽ hai ngôn ngữ, nó viết sai hoặc bỏ sót từ nhiều hơn Nano.</string>
     <string name="ui_transcribing_status">Đang chuyển thành văn bản…</string>
     <string name="ui_transcription_failed">Không thể chuyển giọng nói thành văn bản</string>
     <string name="ui_try_again">Thử lại</string>
@@ -171,6 +175,7 @@
     <string name="ui_type_what_you_would_say">Nhập điều bạn muốn nói</string>
     <string name="ui_typing">Gõ</string>
     <string name="ui_undo_dictation">Hoàn tác đọc chính tả</string>
+    <string name="ui_use">Sử dụng</string>
     <string name="ui_use_my_words">Dùng cách nói của tôi:</string>
     <string name="ui_use_this_command">Dùng lệnh này</string>
     <string name="ui_use_try_it_in_dictionary_to_check">Từ điển → Thử</string>

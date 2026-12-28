@@ -23,7 +23,6 @@
     <string name="ui_choose_your_languages">Επιλέξτε γλώσσες</string>
     <string name="ui_clear_draft">Διαγραφή πρόχειρου</string>
     <string name="ui_clear_this_draft">Διαγραφή πρόχειρου;</string>
-    <string name="ui_cohere_transcribe_2_nano_runs_on_this">Cohere Transcribe 2 Nano · Σε αυτή τη συσκευή</string>
     <string name="ui_collapse">Σύμπτυξη</string>
     <string name="ui_confirm_delete_custom_words">Διαγραφή όλων των δικών σας λέξεων;</string>
     <string name="ui_continue">Συνέχεια</string>
@@ -55,6 +54,7 @@
     <string name="ui_emoji_you_know">Emoji που ξέρετε:</string>
     <string name="ui_end_with_a_full_stop">Τελεία στο τέλος</string>
     <string name="ui_expand">Ανάπτυξη</string>
+    <string name="ui_experimental">Πειραματικό</string>
     <string name="ui_faster_by_typing">πιο γρήγορα με πληκτρολόγηση</string>
     <string name="ui_faster_by_voice">πιο γρήγορα με τη φωνή</string>
     <string name="ui_fill_with_assistant">Συμπλήρωση με βοηθό</string>
@@ -75,6 +75,7 @@
     <string name="ui_how_would_you_say_it">Πώς θα το λέγατε;</string>
     <string name="ui_imported">Εισαγωγές</string>
     <string name="ui_in_the_system_s_list_of_keyboards">Στη λίστα πληκτρολογίων του συστήματος.</string>
+    <string name="ui_in_use">Σε χρήση</string>
     <string name="ui_key_help">Κρατήστε πατημένο ένα γράμμα για παραλλαγές ή το διάστημα για μετακίνηση του δρομέα.</string>
     <string name="ui_key_sounds">Ήχοι πλήκτρων</string>
     <string name="ui_keyboard">Πληκτρολόγιο</string>
@@ -93,6 +94,7 @@
     <string name="ui_move_down">Μετακίνηση κάτω</string>
     <string name="ui_move_up">Μετακίνηση πάνω</string>
     <string name="ui_my_words">Οι λέξεις μου</string>
+    <string name="ui_nano_summary">450 εκατ. παράμετροι. Υπαγόρευση σε 14 γλώσσες, στίξη και αφαίρεση περιττών λέξεων.</string>
     <string name="ui_new_note">Νέα σημείωση</string>
     <string name="ui_new_phrase">Διεύθυνση, email, μια απάντηση…</string>
     <string name="ui_next">Επόμενο</string>
@@ -137,6 +139,7 @@
     <string name="ui_show_prompt">Εμφάνιση οδηγιών</string>
     <string name="ui_show_text_while_speaking">Εμφάνιση κειμένου κατά την ομιλία</string>
     <string name="ui_skip">Παράλειψη</string>
+    <string name="ui_source_code_and_licenses">Πηγαίος κώδικας και άδειες</string>
     <string name="ui_speaking">Ομιλία</string>
     <string name="ui_speech">Υπαγόρευση</string>
     <string name="ui_speech_model">Μοντέλο φωνής</string>
@@ -160,6 +163,7 @@
     <string name="ui_the_text_changed_since_the_dictation">Το κείμενο άλλαξε μετά την υπαγόρευση</string>
     <string name="ui_this_phone_does_not_record_at_16">Δεν υποστηρίζεται εγγραφή στα 16 kHz.</string>
     <string name="ui_tidy_transcript">Παράλειψη δισταγμών</string>
+    <string name="ui_tinyasr_summary">Μικρό και γρήγορο. Όταν ανακατεύετε γλώσσες, γράφει λάθος ή παραλείπει λέξεις πιο συχνά από το Nano.</string>
     <string name="ui_transcribing_status">Μεταγραφή…</string>
     <string name="ui_transcription_failed">Αποτυχία μεταγραφής</string>
     <string name="ui_try_again">Δοκιμάστε ξανά</string>
@@ -171,6 +175,7 @@
     <string name="ui_type_what_you_would_say">Γράψτε τι θα λέγατε</string>
     <string name="ui_typing">Πληκτρολόγηση</string>
     <string name="ui_undo_dictation">Αναίρεση υπαγόρευσης</string>
+    <string name="ui_use">Χρήση</string>
     <string name="ui_use_my_words">Χρήση των δικών μου λέξεων:</string>
     <string name="ui_use_this_command">Χρήση αυτής της εντολής</string>
     <string name="ui_use_try_it_in_dictionary_to_check">Λεξικό → Δοκιμή</string>

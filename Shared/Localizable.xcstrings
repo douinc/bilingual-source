@@ -3142,91 +3142,91 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · يتطلب جلسة. الأولوية للغة الأولى عند خلط اللغات (الإنجليزية مع الكورية والإنجليزية). نزّل Nano القياسي للعمل دون التطبيق"
+            "value": "Cohere Transcribe 2 Nano · يتطلب جلسة. الأولوية للغة الأولى عند خلط اللغات (الإنجليزية مع الكورية والإنجليزية). نزّل Nano القياسي أو TinyASR للعمل دون التطبيق"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · Sitzung erforderlich. Bei Sprachmix zählt die erste Sprache (bei Koreanisch und Englisch zählt Englisch). Ohne App ist das normale Nano nötig"
+            "value": "Cohere Transcribe 2 Nano · Sitzung erforderlich. Bei Sprachmix zählt die erste Sprache (bei Koreanisch und Englisch zählt Englisch). Ohne App ist das normale Nano oder TinyASR nötig"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · Απαιτεί συνεδρία. Προτεραιότητα στην πρώτη γλώσσα σε μικτή ομιλία (αγγλικά για κορεατικά και αγγλικά). Χωρίς την εφαρμογή απαιτείται το κανονικό Nano"
+            "value": "Cohere Transcribe 2 Nano · Απαιτεί συνεδρία. Προτεραιότητα στην πρώτη γλώσσα σε μικτή ομιλία (αγγλικά για κορεατικά και αγγλικά). Χωρίς την εφαρμογή απαιτείται το κανονικό Nano ή το TinyASR"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano for the app and connected keyboard. Mixed speech uses your first language as a hint, except Korean–English uses English. Standalone keyboard dictation requires the regular Nano download."
+            "value": "Cohere Transcribe 2 Nano for the app and connected keyboard. Mixed speech uses your first language as a hint, except Korean–English uses English. Standalone keyboard dictation requires the regular Nano or TinyASR."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · Requiere sesión. Prioriza el primer idioma en habla mixta (inglés para coreano e inglés). Sin la app necesitas Nano estándar"
+            "value": "Cohere Transcribe 2 Nano · Requiere sesión. Prioriza el primer idioma en habla mixta (inglés para coreano e inglés). Sin la app necesitas Nano estándar o TinyASR"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · Session requise. Priorité à la première langue en mode mixte (anglais pour coréen et anglais). Sans l’app, téléchargez Nano standard"
+            "value": "Cohere Transcribe 2 Nano · Session requise. Priorité à la première langue en mode mixte (anglais pour coréen et anglais). Sans l’app, téléchargez Nano standard ou TinyASR"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · Richiede una sessione. Priorità alla prima lingua nel parlato misto (inglese per coreano e inglese). Senza app serve Nano standard"
+            "value": "Cohere Transcribe 2 Nano · Richiede una sessione. Priorità alla prima lingua nel parlato misto (inglese per coreano e inglese). Senza app serve Nano standard o TinyASR"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · アプリのセッションが必要です。混在時は第1言語を優先します（韓英は英語）。 単独で使うには通常版 Nano をダウンロードします"
+            "value": "Cohere Transcribe 2 Nano · アプリのセッションが必要です。混在時は第1言語を優先します（韓英は英語）。 単独で使うには通常版 Nano か TinyASR をダウンロードします"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · 앱 세션 필요. 혼합 음성은 첫 번째 언어를 기준으로 합니다(한영은 영어). 앱 없이 사용하려면 일반 Nano를 다운로드하세요"
+            "value": "Cohere Transcribe 2 Nano · 앱 세션 필요. 혼합 음성은 첫 번째 언어를 기준으로 합니다(한영은 영어). 앱 없이 사용하려면 일반 Nano나 TinyASR을 다운로드하세요"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · Sessie vereist. Bij gemengde spraak krijgt de eerste taal voorrang (Engels bij Koreaans en Engels). Zonder app is standaard Nano nodig"
+            "value": "Cohere Transcribe 2 Nano · Sessie vereist. Bij gemengde spraak krijgt de eerste taal voorrang (Engels bij Koreaans en Engels). Zonder app is standaard Nano of TinyASR nodig"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · Wymaga sesji. Przy mieszaniu języków priorytet ma pierwszy (angielski dla pary koreański i angielski). Bez aplikacji potrzebny jest standardowy Nano"
+            "value": "Cohere Transcribe 2 Nano · Wymaga sesji. Przy mieszaniu języków priorytet ma pierwszy (angielski dla pary koreański i angielski). Bez aplikacji potrzebny jest standardowy Nano lub TinyASR"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · Requer sessão. Prioriza o primeiro idioma na fala mista (inglês para coreano e inglês). Sem o app, baixe o Nano padrão"
+            "value": "Cohere Transcribe 2 Nano · Requer sessão. Prioriza o primeiro idioma na fala mista (inglês para coreano e inglês). Sem o app, baixe o Nano padrão ou o TinyASR"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · Cần phiên trong ứng dụng. Ưu tiên ngôn ngữ đầu khi nói xen kẽ (tiếng Anh cho cặp Hàn và Anh). Tải Nano tiêu chuẩn để dùng độc lập"
+            "value": "Cohere Transcribe 2 Nano · Cần phiên trong ứng dụng. Ưu tiên ngôn ngữ đầu khi nói xen kẽ (tiếng Anh cho cặp Hàn và Anh). Tải Nano tiêu chuẩn hoặc TinyASR để dùng độc lập"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · 需要应用会话。混合语音优先使用第一语言（韩英混合时使用英语）。 独立使用需下载标准版 Nano"
+            "value": "Cohere Transcribe 2 Nano · 需要应用会话。混合语音优先使用第一语言（韩英混合时使用英语）。 独立使用需下载标准版 Nano 或 TinyASR"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cohere Transcribe 2 Nano · 需要應用會話。混合語音優先使用第一語言（韓英混合時使用英語）。 獨立使用需下載標準版 Nano"
+            "value": "Cohere Transcribe 2 Nano · 需要應用會話。混合語音優先使用第一語言（韓英混合時使用英語）。 獨立使用需下載標準版 Nano 或 TinyASR"
           }
         }
       }
@@ -9402,6 +9402,101 @@
           "stringUnit": {
             "state": "translated",
             "value": "鍵盤"
+          }
+        }
+      }
+    },
+    "ui_keyboard_alone_uses_tinyasr": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تستخدمه لوحة المفاتيح أيضًا للإملاء دون جلسة في التطبيق."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Tastatur nutzt es auch zum Diktieren ohne App-Sitzung."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το πληκτρολόγιο το χρησιμοποιεί και για υπαγόρευση χωρίς συνεδρία στην εφαρμογή."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The keyboard also uses it to dictate without an app session."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teclado también lo usa para dictar sin sesión en la app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le clavier l’utilise aussi pour dicter sans session dans l’app."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tastiera lo usa anche per dettare senza sessione nell’app."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリのセッションなしでキーボードだけで音声入力するときにも使われます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱 세션 없이 키보드만으로 받아쓸 때도 사용합니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het toetsenbord gebruikt het ook om te dicteren zonder appsessie."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klawiatura używa go też do dyktowania bez sesji w aplikacji."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teclado também o usa para ditar sem sessão no app."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bàn phím cũng dùng mô hình này để đọc chính tả khi không có phiên trong ứng dụng."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不使用应用会话、仅用键盘听写时也会使用它。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不使用應用會話、僅用鍵盤聽寫時也會使用它。"
           }
         }
       }
@@ -16341,6 +16436,101 @@
         }
       }
     },
+    "ui_source_code_and_licenses": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الشيفرة المصدرية والتراخيص"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellcode und Lizenzen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Πηγαίος κώδικας και άδειες"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source code and licenses"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código fuente y licencias"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code source et licences"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Codice sorgente e licenze"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ソースコードとライセンス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "소스 코드 및 라이선스"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Broncode en licenties"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod źródłowy i licencje"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código-fonte e licenças"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mã nguồn và giấy phép"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "源代码与许可证"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "原始碼與授權條款"
+          }
+        }
+      }
+    },
     "ui_speaking": {
       "extractionState": "manual",
       "localizations": {
@@ -18526,6 +18716,101 @@
         }
       }
     },
+    "ui_tinyasr_summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صغير وسريع. عند خلط اللغتين يخطئ في كتابة الكلمات أو يُسقطها أكثر من Nano."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klein und schnell. Bei gemischten Sprachen schreibt es Wörter öfter falsch oder lässt sie aus als Nano."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μικρό και γρήγορο. Όταν ανακατεύετε γλώσσες, γράφει λάθος ή παραλείπει λέξεις πιο συχνά από το Nano."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small and fast. When you mix languages, it misspells or misses words more often than Nano."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequeño y rápido. Al mezclar idiomas, escribe mal u omite palabras más a menudo que Nano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Petit et rapide. Quand vous mélangez les langues, il se trompe de mots ou en oublie plus souvent que Nano."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piccolo e veloce. Quando mescoli le lingue, sbaglia o salta parole più spesso di Nano."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小さくて高速です。言語を混ぜて話すと、Nano より単語の間違いや抜けが多くなります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "작고 빠릅니다. 두 언어를 섞어 말하면 Nano보다 단어를 틀리거나 빠뜨리는 일이 많습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klein en snel. Als je talen mengt, schrijft het woorden vaker fout of slaat ze vaker over dan Nano."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mały i szybki. Gdy mieszasz języki, częściej niż Nano myli lub pomija słowa."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequeno e rápido. Ao misturar idiomas, erra ou omite palavras com mais frequência que o Nano."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhỏ và nhanh. Khi bạn nói xen kẽ hai ngôn ngữ, nó viết sai hoặc bỏ sót từ nhiều hơn Nano."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小巧快速。混合两种语言说话时，比 Nano 更容易写错或漏掉词语。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小巧快速。混合兩種語言說話時，比 Nano 更容易寫錯或漏掉詞語。"
+          }
+        }
+      }
+    },
     "ui_transcribing": {
       "extractionState": "manual",
       "localizations": {
@@ -20527,91 +20812,91 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "نزّل Nano القياسي للعمل دون التطبيق. تحدث عند بدء الاستماع. إن تعذر ذلك فاضغط على الشريط لبدء جلسة."
+            "value": "دون التطبيق تستخدم لوحة المفاتيح النموذج المختار، أو الآخر إن لم يُنزَّل. تحدث عند بدء الاستماع. إن تعذر ذلك فاضغط على الشريط لبدء جلسة."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ohne App ist das normale Nano nötig. Erst sprechen, wenn die Aufnahme läuft. Falls nicht verfügbar, für eine Sitzung auf die Leiste tippen."
+            "value": "Ohne App nutzt die Tastatur das gewählte Modell oder, falls nicht geladen, das andere. Erst sprechen, wenn die Aufnahme läuft. Falls nicht verfügbar, für eine Sitzung auf die Leiste tippen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Χωρίς την εφαρμογή απαιτείται το κανονικό Nano. Μιλήστε όταν αρχίσει η ακρόαση. Αν δεν λειτουργεί, πατήστε τη γραμμή για νέα συνεδρία."
+            "value": "Χωρίς την εφαρμογή χρησιμοποιείται το επιλεγμένο μοντέλο ή, αν δεν έχει ληφθεί, το άλλο. Μιλήστε όταν αρχίσει η ακρόαση. Αν δεν λειτουργεί, πατήστε τη γραμμή για νέα συνεδρία."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "When the app's microphone session is not running, the keyboard records and transcribes by itself with the regular Cohere Transcribe 2 Nano download. Nano Compact requires an active app session. The microphone takes a moment to start: speak once the bar says Listening. If unavailable or turned off, tap the bar: Bilingual opens and starts a session, then return to your keyboard."
+            "value": "When the app's microphone session is not running, the keyboard records and transcribes by itself with the model chosen here, or with the other one if that is not downloaded. Nano Compact requires an active app session. The microphone takes a moment to start: speak once the bar says Listening. If unavailable or turned off, tap the bar: Bilingual opens and starts a session, then return to your keyboard."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sin la app necesitas Nano estándar. Habla cuando empiece la escucha. Si no está disponible, toca la barra para iniciar una sesión."
+            "value": "Sin la app, el teclado usa el modelo elegido o, si no está descargado, el otro. Habla cuando empiece la escucha. Si no está disponible, toca la barra para iniciar una sesión."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sans l’app, téléchargez Nano standard. Parlez au début de l’écoute. Si elle est indisponible, touchez la barre pour lancer une session."
+            "value": "Sans l’app, le clavier utilise le modèle choisi ou, s’il n’est pas téléchargé, l’autre. Parlez au début de l’écoute. Si elle est indisponible, touchez la barre pour lancer une session."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Senza app serve Nano standard. Parla quando inizia l’ascolto. Se non disponibile, tocca la barra per avviare una sessione."
+            "value": "Senza app la tastiera usa il modello scelto o, se non è scaricato, l’altro. Parla quando inizia l’ascolto. Se non disponibile, tocca la barra per avviare una sessione."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "単独で使うには通常版 Nano をダウンロードします。聞き取り開始後に話してください。使えない場合はバーをタップしてセッションを開始します。"
+            "value": "単独では選んだモデルを使い、未ダウンロードならもう一方を使います。聞き取り開始後に話してください。使えない場合はバーをタップしてセッションを開始します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "앱 없이 사용하려면 일반 Nano를 다운로드하세요. ‘듣는 중’이 표시되면 말하세요. 사용할 수 없으면 막대를 눌러 세션을 시작하세요."
+            "value": "앱 없이는 선택한 모델을 사용하고, 다운로드하지 않았으면 다른 모델을 사용합니다. ‘듣는 중’이 표시되면 말하세요. 사용할 수 없으면 막대를 눌러 세션을 시작하세요."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zonder app is standaard Nano nodig. Spreek zodra het luisteren begint. Tik bij problemen op de balk om een sessie te starten."
+            "value": "Zonder app gebruikt het toetsenbord het gekozen model of, als dat niet is gedownload, het andere. Spreek zodra het luisteren begint. Tik bij problemen op de balk om een sessie te starten."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bez aplikacji potrzebny jest standardowy Nano. Mów po rozpoczęciu nasłuchiwania. W razie problemów stuknij pasek, by rozpocząć sesję."
+            "value": "Bez aplikacji klawiatura używa wybranego modelu, a jeśli nie jest pobrany — drugiego. Mów po rozpoczęciu nasłuchiwania. W razie problemów stuknij pasek, by rozpocząć sesję."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sem o app, baixe o Nano padrão. Fale quando a escuta começar. Se indisponível, toque na barra para iniciar uma sessão."
+            "value": "Sem o app, o teclado usa o modelo escolhido ou, se não estiver baixado, o outro. Fale quando a escuta começar. Se indisponível, toque na barra para iniciar uma sessão."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tải Nano tiêu chuẩn để dùng độc lập. Nói khi bắt đầu nghe. Nếu không dùng được, chạm vào thanh để bắt đầu phiên."
+            "value": "Khi dùng độc lập, bàn phím dùng mô hình đã chọn hoặc mô hình kia nếu chưa tải. Nói khi bắt đầu nghe. Nếu không dùng được, chạm vào thanh để bắt đầu phiên."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "独立使用需下载标准版 Nano。开始聆听后再说话。不可用时，轻点横条开始会话。"
+            "value": "独立使用时采用所选模型；如未下载，则使用另一个。开始聆听后再说话。不可用时，轻点横条开始会话。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "獨立使用需下載標準版 Nano。開始聆聽後再說話。不可用時，輕點橫條開始會話。"
+            "value": "獨立使用時採用所選模型；如未下載，則使用另一個。開始聆聽後再說話。不可用時，輕點橫條開始會話。"
           }
         }
       }
